@@ -499,6 +499,7 @@ export class Explorer {
     if (this.pointers.size === 1) {
       this.dragging = true;
       this.dragMoved = false;
+      this.dragDistance = 0;
     } else if (this.pointers.size === 2) {
       const [a, b] = [...this.pointers.values()];
       this.pinchState = {
@@ -512,7 +513,9 @@ export class Explorer {
   }
 
   _onPointerMove(event) {
-    if (this.pointers.has(event.pointerId)) {
+    // Keep the previous position for drag deltas before overwriting it.
+    const previous = this.pointers.get(event.pointerId);
+    if (previous) {
       this.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     }
     if (this.pointers.size === 2 && this.pinchState) {
@@ -531,14 +534,13 @@ export class Explorer {
       this._scheduleDraw();
       return;
     }
-    if (this.dragging && this.pointers.size === 1) {
-      const prev = this.pointers.get(event.pointerId);
-      const dx = event.clientX - prev.x;
-      const dy = event.clientY - prev.y;
-      if (Math.abs(dx) + Math.abs(dy) > 2) this.dragMoved = true;
+    if (this.dragging && this.pointers.size === 1 && previous) {
+      const dx = event.clientX - previous.x;
+      const dy = event.clientY - previous.y;
+      this.dragDistance = (this.dragDistance || 0) + Math.hypot(dx, dy);
+      if (this.dragDistance > 4) this.dragMoved = true;
       this.camera.cx -= dx / this.camera.scale;
       this.camera.cy -= dy / this.camera.scale;
-      this.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
       this._clampCamera();
       this._scheduleDraw();
       return;
@@ -554,6 +556,12 @@ export class Explorer {
   _onPointerUp(event) {
     this.pointers.delete(event.pointerId);
     if (this.pointers.size < 2) this.pinchState = null;
+    if (this.pointers.size === 1) {
+      // One finger lifted after a pinch: continue panning with the remaining
+      // pointer without treating the gesture as a click on a neuron.
+      this.dragging = true;
+      this.dragMoved = true;
+    }
     if (!this.pointers.size) {
       if (this.dragging && !this.dragMoved) {
         const rect = this.canvas.getBoundingClientRect();
@@ -566,6 +574,7 @@ export class Explorer {
       }
       this.dragging = false;
       this.dragMoved = false;
+      this.dragDistance = 0;
     }
   }
 
