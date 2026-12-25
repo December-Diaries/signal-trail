@@ -2,7 +2,7 @@
 
 **A daily connectome puzzle and explorer built on real FlyWire fruit-fly brain data.**
 
-**Live:** [signal-trail.sivaprakash.space](https://signal-trail.sivaprakash.space/) · **Source:** [December-Diaries/signal-trail](https://github.com/December-Diaries/signal-trail)
+**Live:** [trail.sivaprakash.space](https://trail.sivaprakash.space/) · **Source:** [December-Diaries/signal-trail](https://github.com/December-Diaries/signal-trail)
 
 Signal Trail turns a curated slice of the adult *Drosophila* connectome into a small daily puzzle: find the route through real neurons whose **weakest link is strongest**. One official run per day is scored by the server, and a full explorer lets you wander the underlying 649-neuron circuit.
 

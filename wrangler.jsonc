@@ -8,6 +8,10 @@
     {
       "pattern": "signal-trail.sivaprakash.space",
       "custom_domain": true
+    },
+    {
+      "pattern": "trail.sivaprakash.space",
+      "custom_domain": true
     }
   ],
   "assets": {
@@ -27,7 +31,7 @@
   "vars": {
     "APP_ENV": "production",
     "PUZZLE_EPOCH": "2026-01-01",
-    "PUBLIC_ORIGIN": "https://signal-trail.sivaprakash.space"
+    "PUBLIC_ORIGIN": "https://trail.sivaprakash.space"
   },
   "observability": {
     "enabled": true
