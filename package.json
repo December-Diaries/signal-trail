@@ -1,0 +1,36 @@
+{
+  "name": "signal-trail",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A daily signal-routing puzzle and explorer built on the FlyWire fruit-fly connectome.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "db:seed:local": "wrangler d1 execute DB --local --file=seed/seed.sql",
+    "db:seed:remote": "wrangler d1 execute DB --remote --file=seed/seed.sql",
+    "db:reset:local": "rm -rf .wrangler/state/v3/d1 && npm run db:migrate:local && npm run db:seed:local",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "node scripts/check-syntax.mjs"
+  },
+  "keywords": [
+    "connectome",
+    "flywire",
+    "cloudflare-workers",
+    "d1",
+    "hono"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "hono": "^5.0.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

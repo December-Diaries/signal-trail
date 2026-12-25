@@ -1,0 +1,5 @@
+# Local development only. Copy to .dev.vars and never commit real secrets.
+ALLOW_DEV_LOGIN=true
+# Optional GitHub OAuth app (callback: http://localhost:8787/api/auth/github/callback)
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=

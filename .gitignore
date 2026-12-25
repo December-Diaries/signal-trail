@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+.dev.vars
+pipeline/raw/
+pipeline/annotations-repo/
+pipeline/.venv/
+pipeline/out/
+__pycache__/
+*.pyc
+.DS_Store

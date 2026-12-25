@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "file": "overview.929d1a208133.json",
+  "hash": "929d1a208133",
+  "generatedAt": "2026-12-25T04:03:50.582239+00:00",
+  "counts": {
+    "neurons": 649,
+    "connections": 13381,
+    "synapses": 635799
+  },
+  "attribution": {
+    "name": "FlyWire FAFB v783 (curated central subset)",
+    "license": "CC BY 4.0",
+    "url": "https://zenodo.org/records/10676866",
+    "paper": "https://www.nature.com/articles/s41586-024-07558-y"
+  }
+}

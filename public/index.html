@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Signal Trail — a daily connectome puzzle</title>
+    <meta
+      name="description"
+      content="Trace the strongest signal path through a real slice of the fruit fly brain. A new connectome puzzle every day, plus an explorer built on FlyWire data."
+    />
+    <meta name="theme-color" content="#07110f" />
+    <meta property="og:title" content="Signal Trail — a daily connectome puzzle" />
+    <meta
+      property="og:description"
+      content="Find the strongest route from one real neuron to another. One fresh circuit every day."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="bg-field" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#play" aria-label="Signal Trail home">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M8 29 C14 29 13 12 20 12 C27 12 25 26 32 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5" />
+            <circle cx="8" cy="29" r="4" fill="#6cf5c8" />
+            <circle cx="20" cy="12" r="3" fill="#ffcf70" />
+            <circle cx="32" cy="26" r="4" fill="#6cf5c8" />
+            <circle cx="20" cy="12" r="6" fill="none" stroke="#ffcf70" stroke-opacity=".35" />
+          </svg>
+          <span class="brand-name">Signal<span>Trail</span></span>
+        </a>
+
+        <nav class="tabs" aria-label="Primary">
+          <a class="tab is-active" href="#play" data-view-link="play">Daily circuit</a>
+          <a class="tab" href="#explorer" data-view-link="explorer">Explorer</a>
+        </nav>
+
+        <div class="identity" id="identity">
+          <button class="identity-button" id="identity-button" type="button" aria-haspopup="menu" aria-expanded="false">
+            <span class="identity-avatar" id="identity-avatar" aria-hidden="true">G</span>
+            <span class="identity-label" id="identity-label">Guest</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div class="identity-menu" id="identity-menu" role="menu" hidden></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ───────────────────────── Daily circuit ───────────────────────── -->
+      <section id="view-play" class="view" aria-labelledby="play-heading">
+        <div class="view-head">
+          <div>
+            <p class="eyebrow" id="puzzle-eyebrow">Daily circuit</p>
+            <h1 id="play-heading">Route the signal.</h1>
+            <p class="lede">Every circuit is cut from the real wiring diagram of an adult fruit fly brain. Find the route whose weakest link is strongest.</p>
+          </div>
+          <div class="day-meta" aria-label="Puzzle timing">
+            <div class="meta-chip">
+              <span>Puzzle</span>
+              <strong id="meta-number">#—</strong>
+            </div>
+            <div class="meta-chip">
+              <span>Next circuit in</span>
+              <strong id="meta-reset">—</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="error-panel" id="play-error" hidden>
+          <h2 id="play-error-title">Something went wrong.</h2>
+          <p id="play-error-message"></p>
+          <button class="btn btn-secondary" id="play-retry" type="button">Try again</button>
+        </div>
+
+        <div class="play-layout" id="play-layout" hidden>
+          <div class="board-column">
+            <section class="board-card card" aria-label="Puzzle board">
+              <div class="board-top">
+                <div class="board-legend" aria-hidden="true">
+                  <span class="legend-item"><i class="dot dot-start"></i>Start</span>
+                  <span class="legend-item"><i class="dot dot-target"></i>Target</span>
+                  <span class="legend-item"><i class="legend-line"></i>Edge label = synapse count</span>
+                </div>
+                <span class="board-mode" id="board-mode">Building trail</span>
+              </div>
+
+              <div class="canvas-wrap" id="board-wrap">
+                <canvas
+                  id="board-canvas"
+                  role="img"
+                  aria-label="Connectome circuit board. Use the keyboard and screen-reader board section below to play without the canvas."
+                ></canvas>
+                <div class="tooltip" id="board-tooltip" hidden></div>
+                <div class="practice-banner" id="practice-banner" hidden>
+                  <span>Practice replay — your official signal is locked.</span>
+                  <button type="button" id="exit-practice">Back to official result</button>
+                </div>
+              </div>
+
+              <div class="board-bottom">
+                <div class="trail-strip" id="trail-strip" aria-label="Current trail"></div>
+                <div class="board-actions">
+                  <button class="btn btn-quiet" id="btn-undo" type="button" disabled>
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4L2 8l4 4M2 8h7a4 4 0 010 8h-1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(1 -1.5)" /></svg>
+                    Undo
+                  </button>
+                  <button class="btn btn-quiet" id="btn-clear" type="button" disabled>Clear</button>
+                </div>
+              </div>
+
+              <details class="accessible-board" id="accessible-board">
+                <summary>Keyboard &amp; screen-reader board</summary>
+                <p class="accessible-help">Choose an outgoing connection to extend the trail. You can also jump back to an earlier neuron in your trail.</p>
+                <div class="accessible-options" id="accessible-options"></div>
+                <ol class="accessible-trail" id="accessible-trail"></ol>
+              </details>
+            </section>
+
+            <section class="how-card card" aria-labelledby="how-heading">
+              <div class="card-head">
+                <div>
+                  <p class="eyebrow">The rules</p>
+                  <h2 id="how-heading">How the signal works</h2>
+                </div>
+              </div>
+              <div class="how-grid">
+                <div class="how-step">
+                  <span class="step-no">01</span>
+                  <h3>Follow the arrows</h3>
+                  <p>Begin at the green start neuron and extend your trail along directed synapses. You cannot visit a neuron twice or exceed the hop budget.</p>
+                </div>
+                <div class="how-step">
+                  <span class="step-no">02</span>
+                  <h3>Strength is the weakest link</h3>
+                  <p>An edge's number is its synapse count. Your score is the smallest count on your trail — one weak connection caps the whole signal.</p>
+                </div>
+                <div class="how-step">
+                  <span class="step-no">03</span>
+                  <h3>One official send</h3>
+                  <p>Undo and rethink freely before pressing Send Signal. Afterward the board maximum is revealed and you can practice replay as much as you like.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="side-column">
+            <section class="puzzle-card card" aria-labelledby="puzzle-title">
+              <div class="puzzle-tags">
+                <span class="chip" id="difficulty-chip">—</span>
+                <span class="chip chip-ghost" id="budget-chip">—</span>
+              </div>
+              <h2 id="puzzle-title">Loading today's circuit…</h2>
+              <p class="blurb" id="puzzle-blurb"></p>
+
+              <div class="hud">
+                <div class="hud-main">
+                  <span class="hud-label">Weakest link</span>
+                  <div class="hud-strength">
+                    <strong id="hud-strength">—</strong>
+                    <span>synapses</span>
+                  </div>
+                </div>
+                <div class="hud-side">
+                  <span class="hud-label">Hops</span>
+                  <div class="hop-pips" id="hop-pips" aria-hidden="true"></div>
+                  <span class="hop-count"><b id="hud-hops">0</b> / <span id="hud-max-hops">—</span></span>
+                </div>
+              </div>
+
+              <p class="hud-hint" id="hud-hint" aria-live="polite">Start at the green neuron.</p>
+
+              <button class="btn btn-primary btn-send" id="btn-send" type="button" disabled>
+                <span id="btn-send-label">Send Signal</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+              <p class="fineprint" id="send-fineprint">One official send per day. Undo and rethink before sending.</p>
+            </section>
+
+            <section class="result-card card" id="result-card" aria-live="polite" hidden></section>
+
+            <section class="leaderboard-card card" aria-labelledby="lb-heading">
+              <div class="card-head">
+                <div>
+                  <p class="eyebrow">Today's board</p>
+                  <h2 id="lb-heading">Leaderboard</h2>
+                </div>
+                <button class="icon-btn" id="btn-refresh-board" type="button" aria-label="Refresh leaderboard" title="Refresh leaderboard">
+                  <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M15 9a6 6 0 11-1.7-4.2M15 3v4h-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
+              </div>
+              <p class="lb-summary" id="lb-summary">Loading signals…</p>
+              <ol class="leaderboard" id="leaderboard-list"></ol>
+              <div class="identity-cta" id="identity-cta"></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── Explorer ───────────────────────── -->
+      <section id="view-explorer" class="view" aria-labelledby="explorer-heading" hidden>
+        <div class="view-head">
+          <div>
+            <p class="eyebrow">Curated FlyWire FAFB circuit</p>
+            <h1 id="explorer-heading">Connectome explorer</h1>
+            <p class="lede">Wander the real wiring behind the puzzles. Search a neuron, follow its strongest inputs and outputs, and see where it sits in the circuit.</p>
+          </div>
+          <div class="stats-row" id="explorer-stats" aria-label="Dataset summary"></div>
+        </div>
+
+        <div class="explorer-layout">
+          <section class="explorer-card card" aria-label="Neuron map">
+            <div class="explorer-toolbar">
+              <div class="search-wrap">
+                <svg class="search-icon" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M12 12l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+                <input
+                  id="explorer-search"
+                  type="search"
+                  placeholder="Search neuron name, cell type, superclass…"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-label="Search neurons"
+                  aria-controls="search-results"
+                  aria-expanded="false"
+                />
+                <div class="search-results" id="search-results" role="listbox" hidden></div>
+              </div>
+              <div class="zoom-controls" role="group" aria-label="Map zoom">
+                <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+                <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+                <button id="zoom-reset" type="button" aria-label="Reset view" title="Reset view">
+                  <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 7V3h4M15 7V3h-4M3 11v4h4M15 11v4h-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="explorer-canvas-wrap" id="explorer-wrap">
+              <canvas
+                id="explorer-canvas"
+                tabindex="0"
+                role="img"
+                aria-label="Interactive map of curated FlyWire neurons. Use the search box to find and inspect a neuron, or arrow keys to pan and plus and minus to zoom."
+              ></canvas>
+              <div class="tooltip" id="explorer-tooltip" hidden></div>
+              <div class="explorer-legend" id="explorer-legend"></div>
+              <div class="explorer-hint" id="explorer-hint">Drag to pan · scroll to zoom · click a neuron</div>
+              <div class="explorer-loading" id="explorer-loading">
+                <span class="spinner" aria-hidden="true"></span>
+                Loading curated circuit…
+              </div>
+            </div>
+          </section>
+
+          <aside class="neuron-panel card" id="neuron-panel" aria-live="polite"></aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>
+          <strong>Signal Trail</strong> is an independent puzzle built on the FlyWire FAFB v783 connectome
+          (Dorkenwald et al., 2024; Schlegel et al., 2024). Data licensed
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.
+          Curated subset with aggregated, thresholded synapse counts — exploratory, not a scientific tool.
+        </p>
+        <p class="footer-links">
+          <a href="https://codex.flywire.ai/" target="_blank" rel="noopener noreferrer">FlyWire Codex</a>
+          <a href="https://zenodo.org/records/10676866" target="_blank" rel="noopener noreferrer">Dataset</a>
+          <a href="https://github.com/December-Diaries/signal-trail" target="_blank" rel="noopener noreferrer">Source</a>
+          <a href="/api/health">API status</a>
+        </p>
+      </div>
+    </footer>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
