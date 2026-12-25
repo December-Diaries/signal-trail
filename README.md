@@ -2,6 +2,8 @@
 
 **A daily connectome puzzle and explorer built on real FlyWire fruit-fly brain data.**
 
+**Live:** [signal-trail.sivaprakash-s4567.workers.dev](https://signal-trail.sivaprakash-s4567.workers.dev/) · **Source:** [December-Diaries/signal-trail](https://github.com/December-Diaries/signal-trail)
+
 Signal Trail turns a curated slice of the adult *Drosophila* connectome into a small daily puzzle: find the route through real neurons whose **weakest link is strongest**. One official run per day is scored by the server, and a full explorer lets you wander the underlying 649-neuron circuit.
 
 It is a complete fullstack portfolio project: an offline Python data pipeline, a Cloudflare Worker API with server-authoritative scoring and sessions, a D1 database, a dependency-free vanilla JS frontend, and an integration test suite. It runs within the Cloudflare Workers Free and D1 Free tiers for normal usage and has no build step.

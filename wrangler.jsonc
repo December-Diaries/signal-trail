@@ -13,14 +13,14 @@
     {
       "binding": "DB",
       "database_name": "signal-trail-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "4a943b2e-010f-41e0-8c94-64cc0aaddcc1",
       "migrations_dir": "migrations"
     }
   ],
   "vars": {
-    "APP_ENV": "development",
+    "APP_ENV": "production",
     "PUZZLE_EPOCH": "2026-01-01",
-    "PUBLIC_ORIGIN": "http://localhost:8787"
+    "PUBLIC_ORIGIN": "https://signal-trail.sivaprakash-s4567.workers.dev"
   },
   "observability": {
     "enabled": true
