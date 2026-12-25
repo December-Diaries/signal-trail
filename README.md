@@ -2,7 +2,7 @@
 
 **A daily connectome puzzle and explorer built on real FlyWire fruit-fly brain data.**
 
-**Live:** [signal-trail.sivaprakash-s4567.workers.dev](https://signal-trail.sivaprakash-s4567.workers.dev/) · **Source:** [December-Diaries/signal-trail](https://github.com/December-Diaries/signal-trail)
+**Live:** [signal-trail.sivaprakash.space](https://signal-trail.sivaprakash.space/) · **Source:** [December-Diaries/signal-trail](https://github.com/December-Diaries/signal-trail)
 
 Signal Trail turns a curated slice of the adult *Drosophila* connectome into a small daily puzzle: find the route through real neurons whose **weakest link is strongest**. One official run per day is scored by the server, and a full explorer lets you wander the underlying 649-neuron circuit.
 
@@ -100,7 +100,7 @@ Cloudflare D1 (SQLite)
 - **Dev login:** `POST /api/auth/dev` works only when `ALLOW_DEV_LOGIN=true` and `APP_ENV !== "production"`. It is disabled by default in production.
 - **Rate limits:** fixed-window counters in D1 keyed by an opaque SHA-256 hash of the client IP (the IP itself is never stored): submit 20 / 10 min, new guest session 40 / hour, auth routes 30 / hour. Rejections return `429` with `Retry-After`.
 - **CSRF/origin checks:** any non-GET `/api/*` request carrying an `Origin` must match the exact request origin (or `PUBLIC_ORIGIN`, compared by scheme + host + port). Otherwise `403 bad_origin`, with `Cache-Control: no-store`.
-- **Headers:** static files get a strict self-only CSP and hardening headers from [`public/_headers`](public/_headers) (`default-src 'self'`, no `unsafe-inline`, `frame-ancestors 'none'`, COOP/CORP, `nosniff`, `no-referrer`, Permissions-Policy). API responses get `secureHeaders()` and `Cache-Control: no-store`. The markup contains no inline scripts, `<style>` blocks or inline event handlers; dynamic UI updates use CSSOM and external modules only.
+- **Headers:** static files get a strict self-only CSP and hardening headers from [`public/_headers`](public/_headers) (`default-src 'self'`, no `unsafe-inline`, `frame-ancestors 'none'`, COOP/CORP, `nosniff`, `no-referrer`, Permissions-Policy). API responses get `secureHeaders()` and `Cache-Control: no-store`. The markup contains no inline scripts, `<style>` blocks or inline event handlers; dynamic UI updates use CSSOM and external modules only. Static responses also send `Cache-Control: public, max-age=0, must-revalidate, no-transform`, which opts out of zone-level edge HTML rewriting (for example, Cloudflare Web Analytics beacon injection) so the self-only CSP stays intact on custom domains.
 - **Input limits:** submit bodies are JSON objects with `path` arrays of 2–12 trimmed IDs; leaderboard limits are integers 1–100; neuron search limits are 1–50; search queries are capped at 60 characters. Errors share one shape: `{"ok":false,"error":{"code":"…","message":"…"}}`.
 
 ### Frontend

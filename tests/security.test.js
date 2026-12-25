@@ -191,6 +191,8 @@ describe("frontend security headers", () => {
     expect(csp).toContain("frame-ancestors 'none'");
     expect(csp).not.toContain("unsafe-inline");
     expect(csp).not.toContain("unsafe-eval");
+    // Opt out of edge HTML rewriting (e.g. zone-level beacon injection).
+    expect(res.headers.get("cache-control")).toContain("no-transform");
     expect(res.headers.get("x-frame-options")).toBe("DENY");
     expect(res.headers.get("x-content-type-options")).toBe("nosniff");
     expect(res.headers.get("referrer-policy")).toBe("no-referrer");

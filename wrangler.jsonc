@@ -3,6 +3,13 @@
   "name": "signal-trail",
   "main": "src/index.js",
   "compatibility_date": "2026-12-25",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "signal-trail.sivaprakash.space",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
@@ -20,7 +27,7 @@
   "vars": {
     "APP_ENV": "production",
     "PUZZLE_EPOCH": "2026-01-01",
-    "PUBLIC_ORIGIN": "https://signal-trail.sivaprakash-s4567.workers.dev"
+    "PUBLIC_ORIGIN": "https://signal-trail.sivaprakash.space"
   },
   "observability": {
     "enabled": true
