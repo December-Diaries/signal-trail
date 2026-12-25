@@ -158,7 +158,7 @@ npm run db:reset:local     # applies migrations to local D1 and loads seed/seed.
 npm run dev                # wrangler dev on http://localhost:8787
 ```
 
-`wrangler.jsonc` ships with a placeholder `database_id`; that is fine for local development, which uses Wrangler's local D1 state in `.wrangler/` (git-ignored). `.dev.vars` is ignored too; commit neither local secrets nor `.wrangler/`.
+`wrangler.jsonc` ships with a placeholder `database_id`; that is fine for local development, which uses Wrangler's local D1 state in `.wrangler/` (git-ignored). `.dev.vars` is ignored too and overrides the `wrangler.jsonc` vars during `wrangler dev` (so local development stays on `APP_ENV=development` and the local origin even after `wrangler.jsonc` is switched to production values); commit neither local secrets nor `.wrangler/`.
 
 ### Local accounts
 
@@ -278,7 +278,7 @@ Everything runs on the Workers Free plan (static assets + Worker) and D1 Free; t
    npx wrangler d1 create signal-trail-db
    ```
 
-3. **Set production vars** in `wrangler.jsonc`: `APP_ENV` to `"production"`, `PUBLIC_ORIGIN` to your deployed origin (for example `https://signal-trail.<your-subdomain>.workers.dev` or a custom domain), and keep `PUZZLE_EPOCH` as desired. Do **not** set `ALLOW_DEV_LOGIN` in production.
+3. **Set production vars** in `wrangler.jsonc`: `APP_ENV` to `"production"`, `PUBLIC_ORIGIN` to your deployed origin (for example `https://signal-trail.<your-subdomain>.workers.dev` or a custom domain), and keep `PUZZLE_EPOCH` as desired. Do **not** set `ALLOW_DEV_LOGIN` in production. Your local `.dev.vars` (from `.dev.vars.example`) overrides these back to development values for `wrangler dev`; after changing the `database_id`, run `npm run db:reset:local` once if you want a fresh local database under the new id.
 4. **(Optional) Configure GitHub OAuth** for the production domain: create/update the OAuth App callback to `https://<your-origin>/api/auth/github/callback`, add `GITHUB_CLIENT_ID` to `wrangler.jsonc` vars and store the secret with `npx wrangler secret put GITHUB_CLIENT_SECRET` (if Wrangler wants the Worker to exist first, run this right after step 6 and redeploy).
 5. **Create the schema and seed remote D1** (fresh database, before launch):
 
